@@ -1,6 +1,6 @@
 {
   "name": "tiny-file-append-queue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Prevents interleaved writes when multiple callers append lines to the same file.",
   "type": "module",
   "main": "src/index.js",
