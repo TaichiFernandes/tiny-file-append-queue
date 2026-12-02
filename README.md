@@ -72,3 +72,10 @@ but it does **not** poison the queue. The chain catches the rejection before it
 becomes the new tail, so the next append still runs. If you fire-and-forget
 appends, attach a `.catch()` or the rejection is unhandled — `drain()` will
 still resolve, but Node will report the unhandled rejection.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
